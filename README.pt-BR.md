@@ -10,7 +10,7 @@ Loja, painel, formulário de whitelist, ranking, wiki, mapa… se tem link, abre
 ![FiveM](https://img.shields.io/badge/FiveM-resource-F40552?style=for-the-badge)
 ![Frameworks](https://img.shields.io/badge/ESX%20%C2%B7%20QBCore%20%C2%B7%20Qbox%20%C2%B7%20vRP%20%C2%B7%20standalone-2b2b2b?style=for-the-badge)
 ![Lua](https://img.shields.io/badge/Lua-5.4-000080?style=for-the-badge&logo=lua&logoColor=white)
-[![Discord](https://img.shields.io/badge/Discord-entrar-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/jZ3vTmdjU7)
+[![Discord](https://img.shields.io/badge/Discord-entrar-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/framezerodevelopment)
 
 [![Read in English](https://img.shields.io/badge/Read%20in%20English-5865F2?style=for-the-badge&logo=googletranslate&logoColor=white)](README.md)
 
@@ -311,7 +311,7 @@ ou sobrescrever qualquer função em `custom/server.lua`. Não precisa mexer no 
 
 Dúvidas, sugestões ou quer mostrar como usou no seu servidor? Entra no Discord:
 
-<a href="https://discord.gg/jZ3vTmdjU7"><img src="https://img.shields.io/badge/Entrar%20no%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
+<a href="https://discord.gg/framezerodevelopment"><img src="https://img.shields.io/badge/Entrar%20no%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
 
 Lá é só chamar o **@piercer**.
 
@@ -326,6 +326,6 @@ Dá uma olhada no [CONTRIBUTING.md](CONTRIBUTING.md) e abra uma *issue* ou *pull
 
 <div align="center">
 
-**[PIERCER13](https://github.com/PIERCER13)** · Discord **@piercer** · [discord.gg/jZ3vTmdjU7](https://discord.gg/jZ3vTmdjU7)
+**[PIERCER13](https://github.com/PIERCER13)** · Discord **@piercer** · [discord.gg/framezerodevelopment](https://discord.gg/framezerodevelopment)
 
 </div>
