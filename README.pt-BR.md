@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # 🌐 piercer_webview
 
@@ -40,12 +40,12 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 ## 🔧 Como funciona
 
 1. **O jogador abre**: digita o comando configurado (ex.: `/loja`) ou aperta a tecla de atalho.
-2. **O servidor confere**: pela [framezero_bridge](https://github.com/PIERCER13/framezero_bridge), o `server.lua` pega o **ID do personagem** no seu framework e, se você configurou `Config.perms`, verifica se ele tem alguma das permissões. Se não tiver, aparece a notificação de acesso negado e nada abre.
-3. **A janela aparece**: o `client.lua` libera o mouse (`SetNuiFocus`) e manda a interface (NUI) abrir. A NUI carrega o seu site dentro de um **iframe**, com o título, a cor e o ID que você configurou. Se o site não aceita iframe, ele é aberto via **DUI** no mesmo lugar (veja [Sites que bloqueiam iframe](#-sites-que-bloqueiam-iframe-modo-dui)).
+2. **O servidor confere**: pela [framezero_bridge](https://github.com/PIERCER13/framezero_bridge), o `server/main.lua` pega o **ID do personagem** no seu framework e, se você configurou `Config.perms`, verifica se ele tem alguma das permissões. Se não tiver, aparece a notificação de acesso negado e nada abre.
+3. **A janela aparece**: o `client/main.lua` libera o mouse (`SetNuiFocus`) e manda a interface (NUI) abrir. A NUI carrega o seu site dentro de um **iframe**, com o título, a cor e o ID que você configurou. Se o site não aceita iframe, ele é aberto via **DUI** no mesmo lugar (veja [Sites que bloqueiam iframe](#-sites-que-bloqueiam-iframe-modo-dui)).
 4. **(Opcional) O site recebe os dados**: com `Config.sendParams = true`, o link é aberto como `seusite.com/?id=123&nome=Fulano`, e o site pode usar isso para preencher campos automaticamente.
 5. **O jogador fecha**: ESC ou o botão ✕ fecham a janela e devolvem o controle ao jogo. Ao reabrir, a página **continua de onde parou** (não perde login nem scroll). Para atualizar, é só clicar em ↻.
 
-> Tudo é controlado por **um único arquivo**: o [`config.lua`](config.lua). Você não precisa saber programar para usar.
+> Tudo é controlado por **um único arquivo**: o [`config/shared.lua`](config/shared.lua). Você não precisa saber programar para usar.
 
 ## ✨ O que ele faz
 
@@ -59,7 +59,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 - 🔗 **Envia `id` e `nome` na URL** (`?id=123&nome=Fulano`) para o site identificar o jogador automaticamente.
 - 🎨 **Título e cor de destaque** personalizáveis, pra combinar com a identidade do seu servidor.
 - 🔄 Botão de **recarregar**, fechar com **ESC** e a página **não recarrega** toda vez que você reabre (mantém login, scroll, etc.).
-- 📦 **Modelo reutilizável**: precisa de 3 sites? Copie a pasta 3 vezes e troque só o `config.lua`.
+- 📦 **Modelo reutilizável**: precisa de 3 sites? Copie a pasta 3 vezes e troque só o `config/shared.lua`.
 
 ## 📋 Requisitos
 
@@ -76,7 +76,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
    git clone https://github.com/PIERCER13/piercer_webview.git
    ```
 3. Coloque a pasta `piercer_webview` em `resources/` do seu servidor.
-4. Edite o [`config.lua`](config.lua) (pelo menos `Config.url` e `Config.command`).
+4. Edite o [`config/shared.lua`](config/shared.lua) (pelo menos `Config.url` e `Config.command`).
 5. No `server.cfg`, a ordem é: **framework → bridge → webview**:
    ```cfg
    ensure vrp              # ou es_extended, qb-core, qbx_core... (pule se for standalone)
@@ -87,7 +87,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 
 ## ⚙️ Configuração
 
-Tudo fica no [`config.lua`](config.lua):
+Tudo fica no [`config/shared.lua`](config/shared.lua):
 
 | Opção | Tipo | Padrão | Descrição |
 |---|---|---|---|
@@ -166,7 +166,7 @@ resources/
 └── piercer_ranking/   ← cópia com Config.command = "ranking"
 ```
 
-Copie a pasta, renomeie, troque o `config.lua` e dê `ensure` em cada uma.
+Copie a pasta, renomeie, troque o `config/shared.lua` e dê `ensure` em cada uma.
 Não precisa mexer em nenhum outro arquivo: o nome do resource é detectado automaticamente e cada cópia usa o próprio callback.
 
 > ⚠️ Cada cópia precisa de um `Config.command` diferente.
@@ -176,7 +176,7 @@ Não precisa mexer em nenhum outro arquivo: o nome do resource é detectado auto
 Alguns sites recusam ser exibidos dentro de iframes (cabeçalho `X-Frame-Options` ou `Content-Security-Policy: frame-ancestors`):
 YouTube (página normal), GitBook, Instagram, bancos… Na NUI isso vira uma tela preta, e nenhum atributo de `<iframe>` contorna.
 
-Com `Config.mode = "auto"` (padrão), o `server.lua` faz um GET em `Config.url` ao iniciar e descobre se o site bloqueia.
+Com `Config.mode = "auto"` (padrão), o `server/main.lua` faz um GET em `Config.url` ao iniciar e descobre se o site bloqueia.
 Se bloquear, o site abre via **DUI**: um navegador separado, desenhado pelo jogo exatamente onde fica a janela, que não sofre esse bloqueio.
 
 | | iframe | DUI |
@@ -215,9 +215,9 @@ const nome = params.get('nome');
 ```
 piercer_webview/
 ├── fxmanifest.lua   # manifesto do resource (depende da framezero_bridge)
-├── config.lua       # ⭐ o único arquivo que você precisa editar
-├── client.lua       # comando, tecla, foco da NUI e desenho da DUI
-├── server.lua       # permissão + ID/nome + preflight do site (iframe x DUI)
+├── config/shared.lua # ⭐ o único arquivo que você precisa editar
+├── client/main.lua  # comando, tecla, foco da NUI e desenho da DUI
+├── server/main.lua  # permissão + ID/nome + preflight do site (iframe x DUI)
 └── nui/
     ├── index.html   # janela do navegador
     ├── script.js    # lógica da interface
@@ -230,7 +230,7 @@ piercer_webview/
 Jogador digita /comando
         │
         ▼
-client.lua ──framezero.TriggerCallback──▶ server.lua
+client/main.lua ──framezero.TriggerCallback──▶ server/main.lua
                                             ├─ framezero.GetPlayerId
                                             ├─ framezero.HasPermission (Config.perms)
                                             └─ devolve { id, nome, url, frameBlocked }
@@ -303,7 +303,7 @@ O FiveM salva o `RegisterKeyMapping` por jogador na primeira vez. Depois disso, 
 <details>
 <summary><b>Meu framework / notificação não é detectado</b></summary>
 
-Quem detecta é a bridge. No `config.lua` dela dá pra forçar o framework (`Config.Framework`) e a notificação (`Config.Notify`),
+Quem detecta é a bridge. No `config/shared.lua` dela dá pra forçar o framework (`Config.Framework`) e a notificação (`Config.Notify`),
 ou sobrescrever qualquer função em `custom/server.lua`. Não precisa mexer no piercer_webview.
 </details>
 
@@ -323,6 +323,8 @@ Dá uma olhada no [CONTRIBUTING.md](CONTRIBUTING.md) e abra uma *issue* ou *pull
 ## 📄 Licença
 
 © PIERCER / FrameZero. Todos os direitos reservados.
+
+Consulte [LICENSE.md](LICENSE.md) para os termos de licença comercial.
 
 <div align="center">
 
