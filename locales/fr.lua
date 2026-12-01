@@ -1,4 +1,4 @@
-﻿--[[
+--[[
     PIERCER BROWSER - TEXTES EN FRANÇAIS / FRENCH TEXTS
 
     [PT] Arquivo aberto. Mude só o texto depois do "=". Mantenha os %s e %d.
