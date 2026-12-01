@@ -6,7 +6,7 @@
 ]]
 
 Locales = Locales or {}
-Locales["pt-br"] = {
+Locales["pt"] = {
     denied = "Você não tem acesso a isso.",
     idHint = "Use seu ID:",
     keybindLabel = "Abrir navegador",
