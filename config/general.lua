@@ -13,8 +13,8 @@
 
 Config = {}
 
--- Idioma / Language: "pt-br" | "en" | "es" | "fr" | "pl"
-Config.Locale = "pt-br"
+-- Idioma / Language: "pt" | "en" | "es" | "fr" | "pl"
+Config.Locale = "pt"
 
 -- [PT] Endereço do site que será aberto dentro do jogo (com https://).
 -- [EN] Website URL to open inside the game (with https://).
