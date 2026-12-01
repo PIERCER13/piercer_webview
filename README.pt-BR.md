@@ -45,7 +45,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 4. **(Opcional) O site recebe os dados**: com `Config.sendParams = true`, o link é aberto como `seusite.com/?id=123&nome=Fulano`, e o site pode usar isso para preencher campos automaticamente.
 5. **O jogador fecha**: ESC ou o botão ✕ fecham a janela e devolvem o controle ao jogo. Ao reabrir, a página **continua de onde parou** (não perde login nem scroll). Para atualizar, é só clicar em ↻.
 
-> Tudo é controlado por **um único arquivo**: o [`config/shared.lua`](config/shared.lua). Você não precisa saber programar para usar.
+> Tudo é controlado por **um único arquivo**: o [`config/general.lua`](config/general.lua). Você não precisa saber programar para usar.
 
 ## ✨ O que ele faz
 
@@ -59,7 +59,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 - 🔗 **Envia `id` e `nome` na URL** (`?id=123&nome=Fulano`) para o site identificar o jogador automaticamente.
 - 🎨 **Título e cor de destaque** personalizáveis, pra combinar com a identidade do seu servidor.
 - 🔄 Botão de **recarregar**, fechar com **ESC** e a página **não recarrega** toda vez que você reabre (mantém login, scroll, etc.).
-- 📦 **Modelo reutilizável**: precisa de 3 sites? Copie a pasta 3 vezes e troque só o `config/shared.lua`.
+- 📦 **Modelo reutilizável**: precisa de 3 sites? Copie a pasta 3 vezes e troque só o `config/general.lua`.
 
 ## 📋 Requisitos
 
@@ -76,7 +76,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
    git clone https://github.com/PIERCER13/piercer_webview.git
    ```
 3. Coloque a pasta `piercer_webview` em `resources/` do seu servidor.
-4. Edite o [`config/shared.lua`](config/shared.lua) (pelo menos `Config.url` e `Config.command`).
+4. Edite o [`config/general.lua`](config/general.lua) (pelo menos `Config.url` e `Config.command`).
 5. No `server.cfg`, a ordem é: **framework → bridge → webview**:
    ```cfg
    ensure vrp              # ou es_extended, qb-core, qbx_core... (pule se for standalone)
@@ -87,7 +87,7 @@ Quando termina, aperta **ESC** e volta a jogar na hora.
 
 ## ⚙️ Configuração
 
-Tudo fica no [`config/shared.lua`](config/shared.lua):
+Tudo fica no [`config/general.lua`](config/general.lua):
 
 | Opção | Tipo | Padrão | Descrição |
 |---|---|---|---|
@@ -166,7 +166,7 @@ resources/
 └── piercer_ranking/   ← cópia com Config.command = "ranking"
 ```
 
-Copie a pasta, renomeie, troque o `config/shared.lua` e dê `ensure` em cada uma.
+Copie a pasta, renomeie, troque o `config/general.lua` e dê `ensure` em cada uma.
 Não precisa mexer em nenhum outro arquivo: o nome do resource é detectado automaticamente e cada cópia usa o próprio callback.
 
 > ⚠️ Cada cópia precisa de um `Config.command` diferente.
@@ -215,7 +215,7 @@ const nome = params.get('nome');
 ```
 piercer_webview/
 ├── fxmanifest.lua   # manifesto do resource (depende da framezero_bridge)
-├── config/shared.lua # ⭐ o único arquivo que você precisa editar
+├── config/general.lua # ⭐ o único arquivo que você precisa editar
 ├── client/main.lua  # comando, tecla, foco da NUI e desenho da DUI
 ├── server/main.lua  # permissão + ID/nome + preflight do site (iframe x DUI)
 └── nui/
@@ -303,7 +303,7 @@ O FiveM salva o `RegisterKeyMapping` por jogador na primeira vez. Depois disso, 
 <details>
 <summary><b>Meu framework / notificação não é detectado</b></summary>
 
-Quem detecta é a bridge. No `config/shared.lua` dela dá pra forçar o framework (`Config.Framework`) e a notificação (`Config.Notify`),
+Quem detecta é a bridge. No `config/general.lua` dela dá pra forçar o framework (`Config.Framework`) e a notificação (`Config.Notify`),
 ou sobrescrever qualquer função em `custom/server.lua`. Não precisa mexer no piercer_webview.
 </details>
 
