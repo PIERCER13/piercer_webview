@@ -15,7 +15,13 @@ files {
 
 shared_scripts {
     "@framezero_bridge/import.lua",
-    "config/shared.lua"
+    "config/general.lua",
+    "locales/pt.lua",
+    "locales/en.lua",
+    "locales/es.lua",
+    "locales/fr.lua",
+    "locales/pl.lua",
+    "shared/locale.lua"
 }
 
 client_scripts {
@@ -33,6 +39,7 @@ dependencies {
 
 escrow_ignore {
     "config/*.lua",
+    "locales/*.lua",
     "README.md",
     "README.pt-BR.md",
     "LICENSE.md"
