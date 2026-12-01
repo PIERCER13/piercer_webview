@@ -1,4 +1,4 @@
-fx_version "cerulean"
+﻿fx_version "cerulean"
 game "gta5"
 lua54 "yes"
 
@@ -7,10 +7,10 @@ author "PIERCER / FrameZero"
 description "Navegador in-game configurável (NUI/DUI) / Configurable in-game browser (NUI/DUI)"
 version "1.0.0"
 
-ui_page "nui/index.html"
+ui_page "web/index.html"
 
 files {
-    "nui/*"
+    "web/*"
 }
 
 shared_scripts {
