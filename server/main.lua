@@ -51,7 +51,7 @@ local function verify()
     if type(url) ~= "string" or url == "" then return end
 
     if not string.match(url, "^https?://") then
-        status = { checked = true, blocked = true, reason = "Config.url precisa começar com https://", url = url, frameBlocked = false }
+        status = { checked = true, blocked = true, reason = Config.Text.invalidUrl, url = url, frameBlocked = false }
         log("^3aviso^0: Config.url = \"%s\" não começa com http(s):// — o iframe não carrega", url)
         return
     end
@@ -64,7 +64,7 @@ local function verify()
         end
 
         if code >= 400 then
-            status = { checked = true, blocked = true, reason = ("site respondeu HTTP %d"):format(code), url = url, frameBlocked = false }
+            status = { checked = true, blocked = true, reason = Config.Text.siteHttp:format(code), url = url, frameBlocked = false }
             log("^3aviso^0: %s respondeu HTTP %d", url, code)
             return
         end
