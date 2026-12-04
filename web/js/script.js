@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 let currentSrc = null;
 let currentId = null;
 let mode = 'iframe';
+let text = {};
 
 function post(name, data) {
     fetch(`https://${resource}/${name}`, {
@@ -98,15 +99,20 @@ function showNotice(data) {
     $('blocked').hidden = !show;
     $('blocked').classList.toggle('info', dui);
     $('blockedtitle').textContent = dui
-        ? 'Modo compatível: mouse e rolagem funcionam, o teclado não.'
-        : 'Este site não permite ser aberto dentro do jogo.';
+        ? text.duiMode
+        : text.blockedSite;
     $('blockedwhy').textContent = !dui && data.blocked ? `(${data.blocked})` : '';
-    $('copyurl').textContent = 'copiar link';
+    $('copyurl').textContent = text.copyLink;
+    $('openext').textContent = text.openExternal;
     $('openext').hidden = typeof window.invokeNative !== 'function';
 }
 
 function open(data) {
     currentId = String(data.id);
+    text = data.text || {};
+    $('copy').title = text.copyId;
+    $('reload').title = text.reload;
+    $('close').title = text.closeTip;
     $('t-main').textContent = data.title || '';
     $('t-hl').textContent = data.highlight || '';
     document.title = [data.title, data.highlight].filter(Boolean).join(' ') || 'Site';
@@ -115,7 +121,7 @@ function open(data) {
     $('idbox').hidden = !data.showId;
     $('hint').textContent = data.idHint || '';
     $('pid').textContent = currentId;
-    $('copied').textContent = 'copiar';
+    $('copied').textContent = text.copy;
     $('copied').className = '';
 
     mode = data.mode === 'dui' ? 'dui' : 'iframe';
@@ -173,7 +179,7 @@ $('reload').onclick = () => {
 
 $('copyurl').onclick = () => {
     if (!currentSrc) return;
-    $('copyurl').textContent = copyText(currentSrc) ? 'copiado!' : 'copiar link';
+    $('copyurl').textContent = copyText(currentSrc) ? text.copied : text.copyLink;
 };
 
 $('openext').onclick = () => {
@@ -183,6 +189,6 @@ $('openext').onclick = () => {
 $('copy').onclick = () => {
     if (!currentId) return;
     const ok = copyText(currentId);
-    $('copied').textContent = ok ? 'copiado!' : 'copiar';
+    $('copied').textContent = ok ? text.copied : text.copy;
     $('copied').className = ok ? 'ok' : '';
 };
