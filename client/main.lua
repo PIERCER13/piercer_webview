@@ -63,11 +63,14 @@ RegisterCommand(Config.command, function()
         showId = Config.showId,
         idHint = Config.idHint,
         sendParams = Config.sendParams,
+        text = Config.Text,
     })
 end)
 
 if Config.key ~= "" then
-    RegisterKeyMapping(Config.command, "Abrir "..Config.title.." "..Config.highlight, "keyboard", Config.key)
+    local name = (Config.title.." "..Config.highlight):match("^%s*(.-)%s*$")
+    local label = name ~= "" and (Config.Text.keybindOpen.." "..name) or Config.Text.keybindLabel
+    RegisterKeyMapping(Config.command, label, "keyboard", Config.key)
 end
 
 RegisterNUICallback("close", function(_, cb)
