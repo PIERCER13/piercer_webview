@@ -160,7 +160,6 @@ window.addEventListener('message', e => {
     else if (data.action === 'close') close();
 });
 
-
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') requestClose();
 });
