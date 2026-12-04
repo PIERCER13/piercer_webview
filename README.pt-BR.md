@@ -106,6 +106,8 @@ Tudo fica no [`config/general.lua`](config/general.lua):
 | `Config.idHint` | `string` | `"Use seu ID:"` | Texto exibido ao lado do ID |
 | `Config.sendParams` | `boolean` | `false` | Adiciona `?id=<id>&nome=<nome>` na URL do site |
 
+> `Config.denied` e `Config.idHint`: com o texto de fábrica, seguem o idioma de `Config.Locale`; se você escrever o seu, ele vale.
+
 ### O que é "permissão" e "ID" em cada framework
 
 A bridge traduz para o que o seu framework entende:
@@ -213,15 +215,14 @@ const nome = params.get('nome');
 ## 🗂️ Estrutura
 
 ```
-piercer_webview/
-├── fxmanifest.lua   # manifesto do resource (depende da framezero_bridge)
-├── config/general.lua # ⭐ o único arquivo que você precisa editar
-├── client/main.lua  # comando, tecla, foco da NUI e desenho da DUI
-├── server/main.lua  # permissão + ID/nome + preflight do site (iframe x DUI)
-└── nui/
-    ├── index.html   # janela do navegador
-    ├── script.js    # lógica da interface
-    └── style.css    # visual
+piercer_browser/
+├── fxmanifest.lua     # manifesto (depende da framezero_bridge)
+├── config/general.lua # ⭐ o arquivo que você edita
+├── locales/           # textos em pt, en, es, fr, pl (abertos)
+├── shared/locale.lua  # escolhe o idioma de Config.Locale
+├── client/main.lua    # comando, tecla, foco da NUI e DUI
+├── server/main.lua    # permissão, ID/nome e checagem do site (iframe x DUI)
+└── web/               # interface (index.html, css/, js/)
 ```
 
 ### Fluxo
