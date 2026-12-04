@@ -10,7 +10,9 @@ version "1.0.0"
 ui_page "web/index.html"
 
 files {
-    "web/*"
+    "web/index.html",
+    "web/css/*.css",
+    "web/js/*.js"
 }
 
 shared_scripts {
